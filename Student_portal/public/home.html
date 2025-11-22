@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      color: #fff;
+      min-height: 100vh;
+      padding: 40px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.1), transparent);
+      top: -250px;
+      right: -250px;
+      border-radius: 50%;
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(118, 75, 162, 0.08), transparent);
+      bottom: -200px;
+      left: -200px;
+      border-radius: 50%;
+      animation: pulse 6s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      margin-bottom: 45px;
+    }
+
+    h2 {
+      font-size: 38px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .content-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .info-section {
+      background: rgba(20, 20, 30, 0.85);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 35px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .section-header {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+
+    #user-info {
+      font-size: 16px;
+      line-height: 2;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    #user-info div {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #user-info div:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    #user-info strong {
+      color: #667eea;
+      font-weight: 500;
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .actions-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    #edit {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.25);
+    }
+
+    #edit:hover {
+      transform: translateX(3px);
+      box-shadow: 0 8px 28px rgba(102, 126, 234, 0.35);
+    }
+
+    #dlt {
+      background: linear-gradient(135deg, #e03b3b 0%, #b82f2f 100%);
+      box-shadow: 0 6px 20px rgba(224, 59, 59, 0.25);
+    }
+
+    #dlt:hover {
+      transform: translateX(3px);
+      box-shadow: 0 8px 28px rgba(224, 59, 59, 0.35);
+    }
+
+    #logout {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      margin-top: 10px;
+    }
+
+    #logout:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateX(2px);
+    }
+
+    @media (max-width: 768px) {
+      .content-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .actions-sidebar {
+        order: 2;
+      }
+
+      .info-section {
+        order: 1;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      button {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 25px 15px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .info-section {
+        padding: 28px 22px;
+      }
+
+      #user-info {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h2>Profile</h2>
+      <p class="subtitle">Manage your account details</p>
+    </header>
+
+    <div class="content-wrapper">
+      <div class="info-section">
+        <div class="section-header">Account Details</div>
+        <div id="user-info">Loading user details...</div>
+      </div>
+
+      <div class="actions-sidebar">
+        <button id="edit">Edit Info</button>
+        <button id="dlt">Delete Account</button>
+        <button id="logout">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="hh.js"></script>
+</body>
+</html>

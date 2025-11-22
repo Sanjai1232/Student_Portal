@@ -1,0 +1,10 @@
+const express=require('express')
+const { send, test, login, auth, home, edit, dlt } = require('../controller/logincontrol')
+const Routes=express.Router()
+Routes.route('/send').post(send)
+Routes.route('/test').get(auth,test)
+Routes.route('/home').get(auth,home)
+Routes.route('/login').post(login)
+Routes.route('/edit').put(auth,edit)
+Routes.route('/dlt').delete(auth,dlt)
+module.exports=Routes;
